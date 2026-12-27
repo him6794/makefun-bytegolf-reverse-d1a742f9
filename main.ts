@@ -1,5 +1,3 @@
-import{readFileSync as r,writeFileSync as w,readdirSync as d}from'node:fs'
-const I=process.env.MAKEFUN_INPUT_DIR??'/input',O=process.env.MAKEFUN_OUTPUT_DIR??'/output',F=d(I)[0],T=r(I+'/'+F,'utf8'),X=T.endsWith('\n')?T.slice(0,-1):T
-const p=O+'/'+F.slice(0,-3)+'.out'
-const y=T?X.split('\n').map(s=>[...s].reverse().join('')).join('\n')+'\n':''
-w(p,y)
+import{readFileSync,writeFileSync,readdirSync}from'node:fs'
+const i=process.env.MAKEFUN_INPUT_DIR??'/input',o=process.env.MAKEFUN_OUTPUT_DIR??'/output',f=readdirSync(i)[0],t=readFileSync(i+'/'+f,'utf8'),x=t.replace(/\n$/,'')
+writeFileSync(o+'/'+f.slice(0,-2)+'out',t?x.split('\n').map(l=>[...l].reverse().join('')).join('\n')+'\n':'')
